@@ -1,444 +1,223 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Freyr Premium Hoodies</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — FREYR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --bone: #ede7d9;
+    --charcoal: #1c1c1a;
+    --warm-grey: #8a8478;
+    --rust: #b5522a;
+    --gold: #c9a84c;
+    --navy: #1e2a4a;
+    --light-border: rgba(28,28,26,0.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--charcoal); font-family: 'Josefin Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.5;
+  }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8f8f8;
-        }
+  /* HEADER */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 40px; height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(245,240,232,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--light-border);
+  }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; letter-spacing: 0.25em; text-transform: uppercase; color: var(--charcoal); text-decoration: none; }
+  .logo span { color: var(--rust); }
+  nav { display: flex; gap: 32px; align-items: center; }
+  nav a { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--warm-grey); transition: color 0.2s; }
+  nav a:hover, nav a.active { color: var(--charcoal); }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+  /* PAGE HERO */
+  .page-hero {
+    padding-top: 72px;
+    background: var(--navy);
+    min-height: 420px;
+    display: flex; align-items: flex-end;
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+  .page-hero-content {
+    position: relative; z-index: 2;
+    padding: 0 80px 64px;
+    max-width: 1200px; width: 100%;
+    animation: fadeUp 1s ease forwards;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .page-eyebrow { font-size: 10px; letter-spacing: 0.45em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 7vw, 96px); font-weight: 300; color: var(--cream); line-height: 0.95; }
+  .page-title em { font-style: italic; color: var(--gold); }
 
-        /* Header */
-        .header {
-            background-color: #fff;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-        }
+  /* DIVIDER */
+  .rule { width: 48px; height: 1px; background: var(--gold); margin: 32px 0; }
 
-        .nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-        }
+  /* CONTENT */
+  .content-wrap { max-width: 1200px; margin: 0 auto; padding: 80px 80px 0; }
 
-        .logo h1 {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: 2px;
-        }
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-bottom: 100px;
+  }
+  .story-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 300; line-height: 1.1;
+    margin-bottom: 28px;
+    color: var(--charcoal);
+  }
+  .story-text h2 em { font-style: italic; color: var(--rust); }
+  .story-text p {
+    font-size: 13px; line-height: 2;
+    color: rgba(28,28,26,0.65);
+    margin-bottom: 20px;
+    letter-spacing: 0.02em;
+  }
 
-        .nav-links {
-            display: flex;
-            gap: 30px;
-        }
+  /* VALUES */
+  .values-section { background: var(--charcoal); padding: 80px; margin: 0 -80px 100px; }
+  .values-eyebrow { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 48px; }
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .value-item { border-top: 1px solid rgba(245,240,232,0.15); padding-top: 28px; }
+  .value-number { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: rgba(201,168,76,0.2); line-height: 1; margin-bottom: 12px; }
+  .value-title { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cream); margin-bottom: 12px; }
+  .value-desc { font-size: 12px; line-height: 1.9; color: rgba(245,240,232,0.45); }
 
-        .nav-links a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
+  /* QUOTE */
+  .quote-block { text-align: center; padding: 80px 0 100px; border-top: 1px solid var(--light-border); }
+  .quote-mark { font-family: 'Cormorant Garamond', serif; font-size: 80px; color: var(--gold); line-height: 0.5; margin-bottom: 24px; opacity: 0.4; }
+  .quote-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 3vw, 40px); font-weight: 300; font-style: italic; line-height: 1.4; color: var(--charcoal); max-width: 700px; margin: 0 auto 24px; }
+  .quote-attr { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--warm-grey); }
 
-        .nav-links a:hover {
-            color: #666;
-        }
+  /* FOOTER */
+  footer { background: var(--charcoal); color: var(--cream); padding: 60px 80px 40px; }
+  .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid rgba(245,240,232,0.1); margin-bottom: 32px; }
+  .footer-brand .logo { color: var(--cream); display: block; margin-bottom: 16px; }
+  .footer-brand .logo span { color: var(--gold); }
+  .footer-tagline { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-style: italic; color: rgba(245,240,232,0.5); line-height: 1.6; }
+  .footer-col h4 { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .footer-col a { display: block; font-size: 12px; color: rgba(245,240,232,0.5); text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--cream); }
+  .footer-bottom { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 10px; letter-spacing: 0.15em; color: rgba(245,240,232,0.3); }
 
-        /* About Hero */
-        .about-hero {
-            margin-top: 80px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 100px 0;
-            text-align: center;
-        }
-
-        .about-hero h1 {
-            font-size: 48px;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .about-hero p {
-            font-size: 20px;
-            font-weight: 300;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Story Section */
-        .story-section {
-            padding: 80px 0;
-            background-color: #fff;
-        }
-
-        .story-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .story-text h2 {
-            font-size: 36px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: #333;
-        }
-
-        .story-text p {
-            font-size: 16px;
-            line-height: 1.8;
-            color: #666;
-            margin-bottom: 15px;
-        }
-
-        .story-image {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            height: 400px;
-            border-radius: 10px;
-        }
-
-        /* Values Section */
-        .values-section {
-            padding: 80px 0;
-            background-color: #f8f8f8;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 36px;
-            font-weight: 700;
-            margin-bottom: 50px;
-            color: #333;
-        }
-
-        .values-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 40px;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .value-card {
-            background: white;
-            padding: 40px 30px;
-            border-radius: 10px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            transition: transform 0.3s;
-        }
-
-        .value-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .value-icon {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-
-        .value-card h3 {
-            font-size: 24px;
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: #333;
-        }
-
-        .value-card p {
-            font-size: 15px;
-            line-height: 1.6;
-            color: #666;
-        }
-
-        /* Team Section */
-        .team-section {
-            padding: 80px 0;
-            background-color: #fff;
-        }
-
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-        }
-
-        .team-member {
-            text-align: center;
-        }
-
-        .team-photo {
-            width: 100%;
-            height: 300px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 10px;
-            margin-bottom: 20px;
-        }
-
-        .team-member h4 {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: #333;
-        }
-
-        .team-member p {
-            font-size: 14px;
-            color: #666;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            padding: 80px 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-align: center;
-        }
-
-        .cta-section h2 {
-            font-size: 36px;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .cta-section p {
-            font-size: 18px;
-            margin-bottom: 30px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 15px 40px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: 600;
-            transition: all 0.3s;
-            cursor: pointer;
-            border: none;
-            font-size: 16px;
-        }
-
-        .btn-primary {
-            background-color: white;
-            color: #667eea;
-        }
-
-        .btn-primary:hover {
-            background-color: #f0f0f0;
-        }
-
-        /* Footer */
-        .footer {
-            background-color: #222;
-            color: #fff;
-            padding: 50px 0 20px;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-            margin-bottom: 30px;
-        }
-
-        .footer-section h3, .footer-section h4 {
-            margin-bottom: 15px;
-        }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 8px;
-        }
-
-        .footer-section a {
-            color: #ccc;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-section a:hover {
-            color: #fff;
-        }
-
-        .footer-section p {
-            color: #ccc;
-            line-height: 1.6;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid #444;
-        }
-
-        @media (max-width: 768px) {
-            .story-content,
-            .values-grid,
-            .team-grid,
-            .footer-content {
-                grid-template-columns: 1fr;
-            }
-
-            .about-hero h1 {
-                font-size: 32px;
-            }
-
-            .story-text h2,
-            .section-title {
-                font-size: 28px;
-            }
-        }
-    </style>
+  @media (max-width: 768px) {
+    header { padding: 0 20px; }
+    .page-hero-content { padding: 0 24px 48px; }
+    .content-wrap { padding: 60px 24px 0; }
+    .story-grid { grid-template-columns: 1fr; gap: 48px; }
+    .values-section { padding: 60px 24px; margin: 0 -24px 80px; }
+    .values-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 48px 24px 32px; }
+  }
+</style>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="nav">
-                <div class="logo">
-                    <h1><a href="https://tryfreyr.com" style="text-decoration: none; color: inherit;">FREYR</a></h1>
-                </div>
-                <nav class="nav-links">
-                    <a href="index.html">Home</a>
-                    <a href="index.html#products">Products</a>
-                    <a href="about.html">About</a>
-                    <a href="contact.html">Contact</a>
-                </nav>
-            </div>
-        </div>
-    </header>
 
-    <!-- About Hero -->
-    <section class="about-hero">
-        <div class="container">
-            <h1>About Freyr</h1>
-            <p>Crafting premium hoodies that blend comfort, style, and sustainability since 2020</p>
-        </div>
-    </section>
+<header>
+  <a href="index.html" class="logo">FR<span>Ξ</span>YR</a>
+  <nav>
+    <a href="index.html#product">Shop</a>
+    <a href="#">Lookbook</a>
+    <a href="about.html" class="active">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
 
-    <!-- Story Section -->
-    <section class="story-section">
-        <div class="container">
-            <div class="story-content">
-                <div class="story-text">
-                    <h2>Our Story</h2>
-                    <p>Freyr was born from a simple idea: everyone deserves to feel comfortable and confident in what they wear. We started in a small studio with a vision to create hoodies that don't compromise on quality, style, or ethics.</p>
-                    <p>What began as a passion project has grown into a brand trusted by thousands. Every hoodie we create is a testament to our commitment to excellence, from the premium materials we source to the meticulous attention to detail in every stitch.</p>
-                    <p>Named after the Norse god of prosperity and fair weather, Freyr represents our philosophy of bringing warmth and comfort to your everyday life.</p>
-                </div>
-                <div class="story-image"></div>
-            </div>
-        </div>
-    </section>
+<section class="page-hero">
+  <div class="page-hero-content">
+    <p class="page-eyebrow">Our Story</p>
+    <h1 class="page-title">Rooted in<br><em>Myth</em></h1>
+  </div>
+</section>
 
-    <!-- Values Section -->
-    <section class="values-section">
-        <div class="container">
-            <h2 class="section-title">Our Values</h2>
-            <div class="values-grid">
-                <div class="value-card">
-                    <div class="value-icon">🌟</div>
-                    <h3>Quality First</h3>
-                    <p>We use only the finest materials and craftsmanship to ensure every hoodie meets our exacting standards.</p>
-                </div>
-                <div class="value-card">
-                    <div class="value-icon">💎</div>
-                    <h3>Timeless Design</h3>
-                    <p>We create pieces that transcend trends, designed to be worn and loved for years to come.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="content-wrap">
 
-    <!-- Team Section -->
-    <section class="team-section">
-        <div class="container">
-            <h2 class="section-title">Meet Our Team</h2>
-            <div class="team-grid">
-                <div class="team-member">
-                    <div class="team-photo"></div>
-                    <h4>Cheney Chen</h4>
-                    <p>Founder & Creative Director</p>
-                </div>
-                <div class="team-member">
-                    <div class="team-photo"></div>
-                    <h4>Jillian Lau</h4>
-                    <p>Head of Production</p>
-                </div>
-                <div class="team-member">
-                    <div class="team-photo"></div>
-                    <h4>Nathan Y.</h4>
-                    <p>Creator of Website</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div class="story-grid">
+    <div class="story-text">
+      <h2>Crafted for<br>the <em>present</em></h2>
+      <div class="rule"></div>
+      <p>Freyr was born from a simple belief — that what you wear should carry weight. Not just in fabric, but in intention. We draw from the Norse tradition of craftsmanship and the mythological figure of Freyr: god of abundance, prosperity, and the harvest.</p>
+      <p>We are a small, independent label. Every piece we release is considered, limited, and built to last. No seasonal overproduction. No throwaway fashion. Just honest goods for people who appreciate the difference between wearing something and choosing something.</p>
+    </div>
+    <div class="story-text">
+      <h2>Built to<br><em>last</em></h2>
+      <div class="rule"></div>
+      <p>Drop 001 — the Navy Signature Hoodie — is where it begins. Heavyweight french terry. Clean construction. A silhouette that doesn't chase trends because it was never meant to. This is the foundation of what Freyr will always be.</p>
+      <p>We are based in Canada, shipping across North America. Future drops will expand the range, but the ethos stays the same: fewer pieces, made better, released thoughtfully.</p>
+    </div>
+  </div>
 
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <h2>Experience the Difference</h2>
-            <p>Join thousands of satisfied customers who've made Freyr their go-to for premium hoodies</p>
-            <a href="index.html#products" class="btn btn-primary">Shop Collection</a>
-        </div>
-    </section>
+  <div class="values-section">
+    <p class="values-eyebrow">What We Stand For</p>
+    <div class="values-grid">
+      <div class="value-item">
+        <div class="value-number">01</div>
+        <div class="value-title">Intentional Design</div>
+        <p class="value-desc">Every garment begins with a question: does this need to exist? If the answer isn't a clear yes, we don't make it. We release small drops — when we're ready, not on a calendar.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-number">02</div>
+        <div class="value-title">Honest Materials</div>
+        <p class="value-desc">We don't cut corners on fabrication. Our pieces are made from quality materials chosen for feel, durability, and longevity — not to hit a price point or inflate a margin.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-number">03</div>
+        <div class="value-title">Limited Always</div>
+        <p class="value-desc">Scarcity isn't a gimmick for us — it's a result of how we work. Small batches mean higher quality control and zero excess. Once a drop is gone, it's gone.</p>
+      </div>
+    </div>
+  </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>FREYR</h3>
-                    <p>Premium quality hoodies for every occasion.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="index.html#products">Products</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Contact</h4>
-                    <p>Email: hello@freyr.com</p>
-                    <p>Phone: (555) 123-4567</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 Freyr. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+  <div class="quote-block">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">The gods didn't rush the harvest. Neither do we.</p>
+    <p class="quote-attr">— Freyr, Drop 001</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">FR<span>Ξ</span>YR</a>
+      <p class="footer-tagline">"Rooted in myth,<br>crafted for the present."</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">Our Story</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="sizing-guide.html">Sizing Guide</a>
+      <a href="shipping.html">Shipping</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Freyr Clothing. All rights reserved.</span>
+    <span>Secured by Stripe · SSL Encrypted</span>
+  </div>
+</footer>
+
 </body>
 </html>
