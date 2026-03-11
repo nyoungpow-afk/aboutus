@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About — FREYR</title>
+<title>Sizing Guide — FREYR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +28,6 @@
     pointer-events: none; z-index: 9999; opacity: 0.5;
   }
 
-  /* HEADER */
   header {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     padding: 0 40px; height: 72px;
@@ -41,18 +41,17 @@
   nav a { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--warm-grey); transition: color 0.2s; }
   nav a:hover, nav a.active { color: var(--charcoal); }
 
-  /* PAGE HERO */
   .page-hero {
     padding-top: 72px;
     background: var(--navy);
-    min-height: 420px;
+    min-height: 340px;
     display: flex; align-items: flex-end;
     position: relative; overflow: hidden;
   }
   .page-hero::before {
     content: '';
     position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+    background: radial-gradient(ellipse at 30% 60%, rgba(201,168,76,0.07) 0%, transparent 60%);
   }
   .page-hero-content {
     position: relative; z-index: 2;
@@ -62,53 +61,46 @@
   }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
   .page-eyebrow { font-size: 10px; letter-spacing: 0.45em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
-  .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 7vw, 96px); font-weight: 300; color: var(--cream); line-height: 0.95; }
-  .page-title em { font-style: italic; color: var(--gold); }
+  .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 6vw, 88px); font-weight: 300; color: var(--cream); line-height: 0.95; }
 
-  /* DIVIDER */
-  .rule { width: 48px; height: 1px; background: var(--gold); margin: 32px 0; }
+  .content-wrap { max-width: 1200px; margin: 0 auto; padding: 80px 80px; }
 
-  /* CONTENT */
-  .content-wrap { max-width: 1200px; margin: 0 auto; padding: 80px 80px 0; }
-
-  .story-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-    margin-bottom: 100px;
+  .intro-text {
+    max-width: 600px;
+    margin-bottom: 64px;
   }
-  .story-text h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(32px, 3.5vw, 52px);
-    font-weight: 300; line-height: 1.1;
-    margin-bottom: 28px;
-    color: var(--charcoal);
+  .intro-text p { font-size: 13px; line-height: 2; color: rgba(28,28,26,0.65); letter-spacing: 0.02em; }
+  .intro-text p + p { margin-top: 16px; }
+
+  .rule { width: 48px; height: 1px; background: var(--gold); margin: 28px 0; }
+
+  /* SIZING TABLE */
+  .table-label { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
+  .size-table-wrap { overflow-x: auto; margin-bottom: 64px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; letter-spacing: 0.05em; }
+  thead tr { border-bottom: 2px solid var(--charcoal); }
+  thead th { text-align: left; padding: 12px 20px; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--warm-grey); font-weight: 300; }
+  tbody tr { border-bottom: 1px solid var(--light-border); transition: background 0.15s; }
+  tbody tr:hover { background: var(--bone); }
+  tbody td { padding: 16px 20px; color: var(--charcoal); }
+  tbody td:first-child { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; }
+  .highlight-row { background: rgba(201,168,76,0.06); }
+
+  /* HOW TO MEASURE */
+  .measure-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 80px; }
+  .measure-item { border-left: 2px solid var(--gold); padding-left: 24px; }
+  .measure-title { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--charcoal); margin-bottom: 10px; }
+  .measure-desc { font-size: 12px; line-height: 1.8; color: rgba(28,28,26,0.6); }
+
+  /* FIT NOTE */
+  .fit-note {
+    background: var(--navy);
+    padding: 48px;
+    margin-bottom: 80px;
   }
-  .story-text h2 em { font-style: italic; color: var(--rust); }
-  .story-text p {
-    font-size: 13px; line-height: 2;
-    color: rgba(28,28,26,0.65);
-    margin-bottom: 20px;
-    letter-spacing: 0.02em;
-  }
+  .fit-note p { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; font-style: italic; color: var(--cream); line-height: 1.6; }
+  .fit-note span { color: var(--gold); }
 
-  /* VALUES */
-  .values-section { background: var(--charcoal); padding: 80px; margin: 0 -80px 100px; }
-  .values-eyebrow { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 48px; }
-  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
-  .value-item { border-top: 1px solid rgba(245,240,232,0.15); padding-top: 28px; }
-  .value-number { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: rgba(201,168,76,0.2); line-height: 1; margin-bottom: 12px; }
-  .value-title { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cream); margin-bottom: 12px; }
-  .value-desc { font-size: 12px; line-height: 1.9; color: rgba(245,240,232,0.45); }
-
-  /* QUOTE */
-  .quote-block { text-align: center; padding: 80px 0 100px; border-top: 1px solid var(--light-border); }
-  .quote-mark { font-family: 'Cormorant Garamond', serif; font-size: 80px; color: var(--gold); line-height: 0.5; margin-bottom: 24px; opacity: 0.4; }
-  .quote-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 3vw, 40px); font-weight: 300; font-style: italic; line-height: 1.4; color: var(--charcoal); max-width: 700px; margin: 0 auto 24px; }
-  .quote-attr { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--warm-grey); }
-
-  /* FOOTER */
   footer { background: var(--charcoal); color: var(--cream); padding: 60px 80px 40px; }
   .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid rgba(245,240,232,0.1); margin-bottom: 32px; }
   .footer-brand .logo { color: var(--cream); display: block; margin-bottom: 16px; }
@@ -122,10 +114,9 @@
   @media (max-width: 768px) {
     header { padding: 0 20px; }
     .page-hero-content { padding: 0 24px 48px; }
-    .content-wrap { padding: 60px 24px 0; }
-    .story-grid { grid-template-columns: 1fr; gap: 48px; }
-    .values-section { padding: 60px 24px; margin: 0 -24px 80px; }
-    .values-grid { grid-template-columns: 1fr; gap: 32px; }
+    .content-wrap { padding: 60px 24px; }
+    .measure-grid { grid-template-columns: 1fr; }
+    .fit-note { padding: 32px 24px; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
     footer { padding: 48px 24px 32px; }
   }
@@ -138,60 +129,148 @@
   <nav>
     <a href="index.html#product">Shop</a>
     <a href="#">Lookbook</a>
-    <a href="about.html" class="active">About</a>
+    <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
   </nav>
 </header>
 
 <section class="page-hero">
   <div class="page-hero-content">
-    <p class="page-eyebrow">Our Story</p>
-    <h1 class="page-title">Rooted in<br><em>Myth</em></h1>
+    <p class="page-eyebrow">Find Your Fit</p>
+    <h1 class="page-title">Sizing Guide</h1>
   </div>
 </section>
 
 <div class="content-wrap">
 
-  <div class="story-grid">
-    <div class="story-text">
-      <h2>Crafted for<br>the <em>present</em></h2>
-      <div class="rule"></div>
-      <p>Freyr was born from a simple belief — that what you wear should carry weight. Not just in fabric, but in intention. We draw from the Norse tradition of craftsmanship and the mythological figure of Freyr: god of abundance, prosperity, and the harvest.</p>
-      <p>We are a small, independent label. Every piece we release is considered, limited, and built to last. No seasonal overproduction. No throwaway fashion. Just honest goods for people who appreciate the difference between wearing something and choosing something.</p>
+  <div class="intro-text">
+    <div class="rule"></div>
+    <p>The Freyr Signature Hoodie is cut for a relaxed, slightly oversized silhouette. If you're between sizes, we recommend sizing up for a fuller drape, or sizing down if you prefer a cleaner, more fitted look.</p>
+    <p>All measurements below are of the <strong>garment itself</strong>, laid flat, in centimetres.</p>
+  </div>
+
+  <p class="table-label">Garment Measurements (cm) — Signature Hoodie</p>
+  <div class="size-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Size</th>
+          <th>Shoulder</th>
+          <th>Chest</th>
+          <th>Hoodie Length</th>
+          <th>Sleeve Length</th>
+          <th>Hood Height</th>
+          <th>Hood Width</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>XS</td>
+          <td>56 cm</td>
+          <td>54 cm</td>
+          <td>62 cm</td>
+          <td>56 cm</td>
+          <td>35.5 cm</td>
+          <td>27.5 cm</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>S</td>
+          <td>58 cm</td>
+          <td>56 cm</td>
+          <td>64 cm</td>
+          <td>58 cm</td>
+          <td>36 cm</td>
+          <td>28 cm</td>
+        </tr>
+        <tr>
+          <td>M</td>
+          <td>60 cm</td>
+          <td>58 cm</td>
+          <td>66 cm</td>
+          <td>60 cm</td>
+          <td>36.5 cm</td>
+          <td>28.5 cm</td>
+        </tr>
+        <tr>
+          <td>L</td>
+          <td>62 cm</td>
+          <td>60 cm</td>
+          <td>68 cm</td>
+          <td>62 cm</td>
+          <td>37 cm</td>
+          <td>29 cm</td>
+        </tr>
+        <tr>
+          <td>XL</td>
+          <td>64 cm</td>
+          <td>62 cm</td>
+          <td>70 cm</td>
+          <td>64 cm</td>
+          <td>37.5 cm</td>
+          <td>29.5 cm</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="table-label">Body Measurements — Recommended Range (cm)</p>
+  <div class="size-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Size</th>
+          <th>Chest</th>
+          <th>Height</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>XS</td>
+          <td>81 – 88 cm</td>
+          <td>155 – 165 cm</td>
+        </tr>
+        <tr>
+          <td>S</td>
+          <td>89 – 96 cm</td>
+          <td>163 – 173 cm</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>M</td>
+          <td>97 – 104 cm</td>
+          <td>170 – 180 cm</td>
+        </tr>
+        <tr>
+          <td>L</td>
+          <td>105 – 114 cm</td>
+          <td>177 – 188 cm</td>
+        </tr>
+        <tr>
+          <td>XL</td>
+          <td>115 – 124 cm</td>
+          <td>185 – 196 cm</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="table-label" style="margin-bottom: 40px;">How to Measure</p>
+  <div class="measure-grid">
+    <div class="measure-item">
+      <div class="measure-title">Chest</div>
+      <p class="measure-desc">Measure around the fullest part of your chest, keeping the tape parallel to the floor and under your arms. Keep it snug but not tight.</p>
     </div>
-    <div class="story-text">
-      <h2>Built to<br><em>last</em></h2>
-      <div class="rule"></div>
-      <p>Drop 001 — the Navy Signature Hoodie — is where it begins. Heavyweight french terry. Clean construction. A silhouette that doesn't chase trends because it was never meant to. This is the foundation of what Freyr will always be.</p>
-      <p>We are based in Canada, shipping across North America. Future drops will expand the range, but the ethos stays the same: fewer pieces, made better, released thoughtfully.</p>
+    <div class="measure-item">
+      <div class="measure-title">Body Length</div>
+      <p class="measure-desc">Measured from the highest point of the shoulder at the base of the neck down to the hem of the garment.</p>
+    </div>
+    <div class="measure-item">
+      <div class="measure-title">Sleeve Length</div>
+      <p class="measure-desc">Measured from the shoulder seam at the top of the sleeve to the end of the cuff, with the arm relaxed at your side.</p>
     </div>
   </div>
 
-  <div class="values-section">
-    <p class="values-eyebrow">What We Stand For</p>
-    <div class="values-grid">
-      <div class="value-item">
-        <div class="value-number">01</div>
-        <div class="value-title">Intentional Design</div>
-        <p class="value-desc">Every garment begins with a question: does this need to exist? If the answer isn't a clear yes, we don't make it. We release small drops — when we're ready, not on a calendar.</p>
-      </div>
-      <div class="value-item">
-        <div class="value-number">02</div>
-        <div class="value-title">Honest Materials</div>
-        <p class="value-desc">We don't cut corners on fabrication. Our pieces are made from quality materials chosen for feel, durability, and longevity — not to hit a price point or inflate a margin.</p>
-      </div>
-      <div class="value-item">
-        <div class="value-number">03</div>
-        <div class="value-title">Limited Always</div>
-        <p class="value-desc">Scarcity isn't a gimmick for us — it's a result of how we work. Small batches mean higher quality control and zero excess. Once a drop is gone, it's gone.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="quote-block">
-    <div class="quote-mark">"</div>
-    <p class="quote-text">The gods didn't rush the harvest. Neither do we.</p>
-    <p class="quote-attr">— Freyr, Drop 001</p>
+  <div class="fit-note">
+    <p>The Signature Hoodie is designed to be <span>worn large.</span> Our model is 5'8" / 173cm and wears a size Small. For a classic streetwear drape, size up one.</p>
   </div>
 
 </div>
